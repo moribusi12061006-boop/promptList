@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROMPTLIST</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+
+    <div class="header">
+      <div class="header-top">
+        <h1 class="app-title">PROMPTLIST</h1>
+        <button class="btn-add" id="btn-add">+ 追加</button>
+      </div>
+      <div class="search-row">
+        <input type="text" id="search-input" placeholder="タイトル・内容で検索..." class="search-input" autocomplete="off">
+        <select id="sort-select" class="sort-select">
+          <option value="default">登録順</option>
+          <option value="newest">新着順</option>
+          <option value="favorites">お気に入り優先</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tabs-container">
+      <div class="tabs" id="tabs"></div>
+    </div>
+
+    <div class="prompt-list" id="prompt-list"></div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modal-title">プロンプト追加</h2>
+          <button class="btn-close" id="modal-close">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="form-title">タイトル <span class="required">*</span></label>
+            <input type="text" id="form-title" placeholder="例：議事録を要約したい">
+          </div>
+          <div class="form-group">
+            <label for="form-category">カテゴリ</label>
+            <input type="text" id="form-category" placeholder="例：文章作成" list="category-datalist" autocomplete="off">
+            <datalist id="category-datalist"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="form-prompt">プロンプト <span class="required">*</span></label>
+            <textarea id="form-prompt" placeholder="AIに送るプロンプト本文を入力..." rows="6"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="form-description">説明</label>
+            <textarea id="form-description" placeholder="このプロンプトの使い方や目的..." rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" id="modal-cancel">キャンセル</button>
+          <button class="btn-save" id="modal-save">保存</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

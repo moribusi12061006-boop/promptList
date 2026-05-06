@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "PROMPTLIST",
+  "version": "1.0",
+  "description": "AI活用のためのプロンプト一覧ツール",
+  "permissions": ["sidePanel", "storage"],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "PROMPTLIST を開く"
+  }
+}
